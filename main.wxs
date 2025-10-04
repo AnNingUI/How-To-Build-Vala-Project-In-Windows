@@ -1,0 +1,26 @@
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="MyApp" Language="1033" Version="1.0.0.0" Manufacturer="Me" UpgradeCode="{6f9619ff-8b86-d011-b42d-00cf4fc964ff}">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine" />
+
+    <Media Id="1" Cabinet="MyApp.cab" EmbedCab="yes" />
+
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFilesFolder">
+        <Directory Id="INSTALLFOLDER" Name="MyApp" />
+      </Directory>
+    </Directory>
+
+    <Feature Id="MainFeature" Title="MyApp" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+    </Feature>
+
+    <!-- 引用带安装目录选择的 UI -->
+    <UIRef Id="WixUI_InstallDir" />
+
+    <!-- 可选：错误进度文本 -->
+    <UIRef Id="WixUI_ErrorProgressText" />
+
+  </Product>
+</Wix>
